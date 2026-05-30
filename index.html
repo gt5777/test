@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>二手交易平台 - 买卖二手好物</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <h1>🔄 转转二手</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">首页</a></li>
+                <li><a href="#products">商品</a></li>
+                <li><a href="#about">关于</a></li>
+                <li><a href="#contact">联系</a></li>
+            </ul>
+            <div class="search-bar">
+                <input type="text" placeholder="搜索商品..." id="searchInput">
+                <button onclick="searchProducts()">搜索</button>
+            </div>
+            <div class="user-menu">
+                <button class="btn-login" onclick="showLogin()">登录</button>
+                <button class="btn-register" onclick="showRegister()">注册</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 首页 Banner -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h2>欢迎来到二手交易平台</h2>
+            <p>安全、便捷、信任的二手商品交易社区</p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary" onclick="scrollToProducts()">浏览商品</button>
+                <button class="btn btn-secondary" onclick="showPublish()">发布商品</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 分类导航 -->
+    <section class="categories">
+        <div class="container">
+            <h3>热门分类</h3>
+            <div class="category-grid">
+                <div class="category-card" onclick="filterCategory('electronics')">
+                    <span class="icon">📱</span>
+                    <p>电子产品</p>
+                </div>
+                <div class="category-card" onclick="filterCategory('furniture')">
+                    <span class="icon">🛋️</span>
+                    <p>家具</p>
+                </div>
+                <div class="category-card" onclick="filterCategory('books')">
+                    <span class="icon">📚</span>
+                    <p>图书</p>
+                </div>
+                <div class="category-card" onclick="filterCategory('clothing')">
+                    <span class="icon">👕</span>
+                    <p>服装</p>
+                </div>
+                <div class="category-card" onclick="filterCategory('sports')">
+                    <span class="icon">⚽</span>
+                    <p>运动</p>
+                </div>
+                <div class="category-card" onclick="filterCategory('games')">
+                    <span class="icon">🎮</span>
+                    <p>游戏</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 商品列表 -->
+    <section class="products" id="products">
+        <div class="container">
+            <h3>热卖商品</h3>
+            <div class="filter-bar">
+                <select id="sortSelect" onchange="sortProducts()">
+                    <option value="newest">最新发布</option>
+                    <option value="price-low">价格从低到高</option>
+                    <option value="price-high">价格从高到低</option>
+                    <option value="popular">最受欢迎</option>
+                </select>
+            </div>
+            <div class="products-grid" id="productsGrid">
+                <!-- 商品卡片将通过 JavaScript 动态生成 -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 优势介绍 -->
+    <section class="features">
+        <div class="container">
+            <h3>为什么选择我们</h3>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">✅</div>
+                    <h4>安全可信</h4>
+                    <p>所有卖家都经过身份认证，交易安全有保障</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💰</div>
+                    <h4>价格优惠</h4>
+                    <p>二手商品价格实惠，让您省钱又环保</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🚚</div>
+                    <h4>便捷配送</h4>
+                    <p>支持多种配送方式，快速送达您家</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💬</div>
+                    <h4>客服支持</h4>
+                    <p>7x24小时在线客服，随时解答您的问题</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer" id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>关于我们</h4>
+                    <p>二手交易平台是一个安全、便捷的二手商品交易社区，致力于为广大用户提供优质的二手商品交易体验。</p>
+                </div>
+                <div class="footer-section">
+                    <h4>快速链接</h4>
+                    <ul>
+                        <li><a href="#home">首页</a></li>
+                        <li><a href="#products">商品</a></li>
+                        <li><a href="#about">关于</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>联系方式</h4>
+                    <p>📧 Email: support@secondhand.com</p>
+                    <p>📱 Tel: 400-123-4567</p>
+                </div>
+                <div class="footer-section">
+                    <h4>关注我们</h4>
+                    <div class="social-links">
+                        <a href="#">微博</a>
+                        <a href="#">微信</a>
+                        <a href="#">抖音</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 二手交易平台. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 模态框：登录 -->
+    <div id="loginModal" class="modal" onclick="closeModal(event, 'loginModal')">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <span class="close" onclick="closeModal(null, 'loginModal')">&times;</span>
+            <h2>登录</h2>
+            <form onsubmit="handleLogin(event)">
+                <input type="email" placeholder="邮箱" required>
+                <input type="password" placeholder="密码" required>
+                <button type="submit" class="btn btn-primary">登录</button>
+            </form>
+            <p>还没有账号？<a href="#" onclick="switchModal('loginModal', 'registerModal')">立即注册</a></p>
+        </div>
+    </div>
+
+    <!-- 模态框：注册 -->
+    <div id="registerModal" class="modal" onclick="closeModal(event, 'registerModal')">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <span class="close" onclick="closeModal(null, 'registerModal')">&times;</span>
+            <h2>注册</h2>
+            <form onsubmit="handleRegister(event)">
+                <input type="text" placeholder="用户名" required>
+                <input type="email" placeholder="邮箱" required>
+                <input type="password" placeholder="密码" required>
+                <input type="password" placeholder="确认密码" required>
+                <button type="submit" class="btn btn-primary">注册</button>
+            </form>
+            <p>已有账号？<a href="#" onclick="switchModal('registerModal', 'loginModal')">立即登录</a></p>
+        </div>
+    </div>
+
+    <!-- 模态框：发布商品 -->
+    <div id="publishModal" class="modal" onclick="closeModal(event, 'publishModal')">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <span class="close" onclick="closeModal(null, 'publishModal')">&times;</span>
+            <h2>发布二手商品</h2>
+            <form onsubmit="handlePublish(event)">
+                <input type="text" placeholder="商品名称" required>
+                <select required>
+                    <option value="">选择分类</option>
+                    <option value="electronics">电子产品</option>
+                    <option value="furniture">家具</option>
+                    <option value="books">图书</option>
+                    <option value="clothing">服装</option>
+                    <option value="sports">运动</option>
+                    <option value="games">游戏</option>
+                </select>
+                <input type="number" placeholder="价格" required>
+                <textarea placeholder="商品描述" rows="5" required></textarea>
+                <input type="file" accept="image/*" placeholder="上传图片">
+                <button type="submit" class="btn btn-primary">发布商品</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
